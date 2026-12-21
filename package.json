@@ -1,0 +1,40 @@
+{
+  "name": "youssef-fetyan-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "check:rtl": "node scripts/checks/lint-logical-css.mjs",
+    "check:lines": "node scripts/checks/line-budget.mjs",
+    "verify:claims": "tsx scripts/checks/verify-claims.ts",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run check:rtl && npm run check:lines && npm run verify:claims && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.56.0",
+    "vitest": "^5.1.2"
+  }
+}

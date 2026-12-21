@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Raw private/local extraction sources (never shipped)
+data-sources/
+
+# Environment
+.env
+.env*.local
+
+# Debug / OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
+
+docs/handoff/
+.agent/
+IMPLEMENTATION_PLAN.md
