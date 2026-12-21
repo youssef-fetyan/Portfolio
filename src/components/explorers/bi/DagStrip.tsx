@@ -10,13 +10,21 @@ export interface DagStripProps {
 
 export function DagStrip({ config }: DagStripProps) {
   const dict = useDict();
+  const scheduleParts = config.schedule.split(' · ');
 
   return (
     <div className="space-y-3 rounded-[8px] border border-line bg-surface-2/40 p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-xs font-semibold text-fg">{dict.bi.dagHeading}</h3>
-        <span className="num text-xs text-fg-subtle">
-          <bdi dir="ltr">{config.schedule}</bdi>
+        <h3 className="text-[13px] font-semibold text-fg">{dict.bi.dagHeading}</h3>
+        <span className="num flex flex-wrap items-baseline gap-x-1.5 text-[13px] text-fg-subtle">
+          {scheduleParts.map((part, idx) => (
+            <span key={part} className="inline-flex items-baseline gap-1.5">
+              {idx > 0 ? <span aria-hidden="true">·</span> : null}
+              <bdi dir="ltr" className="whitespace-nowrap">
+                {part}
+              </bdi>
+            </span>
+          ))}
         </span>
       </div>
 

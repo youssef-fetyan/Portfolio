@@ -18,7 +18,6 @@ export interface ProblemRowProps {
   readonly project: Project;
   readonly indexLabel: string;
   readonly isActive: boolean;
-  readonly showMobileClientSpecimen?: boolean;
   readonly onActivateProject: (slug: string) => void;
   readonly onSelectReceipt: (receipt: ReceiptSelection) => void;
 }
@@ -27,7 +26,6 @@ export function ProblemRow({
   project,
   indexLabel,
   isActive,
-  showMobileClientSpecimen = false,
   onActivateProject,
   onSelectReceipt,
 }: ProblemRowProps) {
@@ -36,10 +34,12 @@ export function ProblemRow({
   const t = useT();
   const [openMobileMetricId, setOpenMobileMetricId] = useState<string | null>(null);
 
+  const isClient = prefs.mode === 'client';
   const framing = project.framing[prefs.mode];
   const chapterHref = pathFor(prefs.lang, prefs.mode, project.slug);
   const repoUrl = getRepoUrl(project.slug);
   const coverImage = project.gallery.find((img) => img.role === 'cover');
+  const showInlineClientSpecimen = Boolean(isClient && coverImage);
 
   const cardMetrics: readonly Metric[] = framing.cardMetricIds
     .map((id) => getMetricById(project, id))
@@ -71,7 +71,7 @@ export function ProblemRow({
         isActive && 'text-fg',
       )}
     >
-      <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-fg-subtle">
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[13px] text-fg-subtle">
         <div className="flex flex-wrap items-baseline gap-2">
           <span className="num font-semibold text-fg-subtle">
             <bdi dir="ltr">{indexLabel}</bdi>
@@ -79,94 +79,109 @@ export function ProblemRow({
           <span aria-hidden="true" className="text-line-strong">
             ·
           </span>
-          <span>{t(project.archetype)}</span>
+          <span className="font-medium text-accent-text">{t(project.archetype)}</span>
         </div>
         {project.period ? (
-          <span className="num">
+          <span className="text-fg-subtle">
             <bdi dir="ltr">{t(project.period)}</bdi>
           </span>
         ) : null}
       </div>
 
-      <h3 className="font-display text-[1.65rem] leading-[1.16] font-semibold text-fg text-pretty sm:text-[2.05rem] rtl:text-[1.58rem] rtl:leading-[1.28] rtl:font-bold sm:rtl:text-[2.1rem]">
-        <Link
-          href={chapterHref}
-          className="transition-colors duration-150 hover:text-accent-text"
-        >
-          <RichText text={t(framing.question)} variant="display" />
-        </Link>
-      </h3>
+      <div
+        className={cn(
+          showInlineClientSpecimen && 'grid gap-5 sm:grid-cols-[minmax(0,1fr)_224px] sm:items-start',
+        )}
+      >
+        <div className="min-w-0">
+          <h3 className="text-[1.15rem] leading-[1.3] font-semibold tracking-[-0.01em] text-fg text-pretty sm:text-[1.25rem]">
+            <Link
+              href={chapterHref}
+              className="transition-colors duration-150 hover:text-accent-text"
+            >
+              {t(project.title)}
+            </Link>
+          </h3>
 
-      <p className="mt-2.5 text-[0.95rem] font-semibold text-fg/90">{t(project.title)}</p>
+          <p className="mt-1.5 font-display text-[1.45rem] leading-[1.2] font-medium text-fg/85 text-pretty sm:text-[1.68rem] rtl:text-[1.48rem] rtl:leading-[1.3] sm:rtl:text-[1.75rem]">
+            <Link
+              href={chapterHref}
+              className="transition-colors duration-150 hover:text-accent-text"
+            >
+              <RichText text={t(framing.question)} variant="display" />
+            </Link>
+          </p>
 
-      <p className="mt-2 max-w-[62ch] text-[0.9375rem] leading-[1.68] text-fg-muted text-pretty rtl:leading-[1.85]">
-        <RichText text={t(framing.summary)} />
-      </p>
+          <p className="mt-2.5 max-w-[62ch] text-[0.9375rem] leading-[1.68] text-fg-muted text-pretty rtl:leading-[1.85]">
+            <RichText text={t(framing.summary)} />
+          </p>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-        {cardMetrics.map((metric) => (
-          <button
-            key={metric.id}
-            type="button"
-            onMouseEnter={() => triggerReceipt(metric, false)}
-            onFocus={() => triggerReceipt(metric, false)}
-            onClick={() => triggerReceipt(metric, true)}
-            aria-expanded={openMobileMetricId === metric.id}
-            className="inline-flex min-h-[44px] cursor-pointer items-baseline gap-2 text-start sm:min-h-0"
-          >
-            <span className="num receipt-underline whitespace-nowrap text-[0.95rem] font-semibold text-fg transition-colors hover:text-accent-text">
-              <bdi dir="ltr">{metric.display}</bdi>
-            </span>
-            <span className="text-xs text-fg-subtle">{t(metric.label)}</span>
-          </button>
-        ))}
-      </div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            {cardMetrics.map((metric) => (
+              <button
+                key={metric.id}
+                type="button"
+                onMouseEnter={() => triggerReceipt(metric, false)}
+                onFocus={() => triggerReceipt(metric, false)}
+                onClick={() => triggerReceipt(metric, true)}
+                aria-expanded={openMobileMetricId === metric.id}
+                className="inline-flex min-h-[44px] cursor-pointer items-baseline gap-2 text-start sm:min-h-0"
+              >
+                <span className="num receipt-underline whitespace-nowrap text-[0.95rem] font-semibold text-fg transition-colors hover:text-accent-text">
+                  <bdi dir="ltr">{metric.display}</bdi>
+                </span>
+                <span className="text-[13px] text-fg-subtle">{t(metric.label)}</span>
+              </button>
+            ))}
+          </div>
 
-      {activeMobileMetric ? (
-        <div className="lg:hidden">
-          <MetricReceipt
-            compact
-            receipt={{
-              id: activeMobileMetric.id,
-              display: activeMobileMetric.display,
-              label: activeMobileMetric.label,
-              contextTitle: project.title,
-              evidence: activeMobileMetric.evidence,
-            }}
-          />
+          {activeMobileMetric ? (
+            <div className="lg:hidden">
+              <MetricReceipt
+                compact
+                receipt={{
+                  id: activeMobileMetric.id,
+                  display: activeMobileMetric.display,
+                  label: activeMobileMetric.label,
+                  contextTitle: project.title,
+                  evidence: activeMobileMetric.evidence,
+                }}
+              />
+            </div>
+          ) : null}
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <Link
+              href={chapterHref}
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-fg transition-colors hover:text-accent-text sm:min-h-0"
+            >
+              <span>{dict.home.openCaseStudy}</span>
+              <ArrowRight
+                size={14}
+                strokeWidth={1.6}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+              />
+            </Link>
+
+            {repoUrl ? (
+              <a
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1 text-fg-subtle transition-colors hover:text-fg sm:min-h-0"
+              >
+                <span>{dict.home.viewRepository}</span>
+                <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" className="rtl:-scale-x-100" />
+              </a>
+            ) : null}
+          </div>
         </div>
-      ) : null}
 
-      {showMobileClientSpecimen && coverImage ? (
-        <div className="mt-4 lg:hidden">
-          <SpecimenPreview project={project} image={coverImage} compact />
-        </div>
-      ) : null}
-
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-        <Link
-          href={chapterHref}
-          className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-fg transition-colors hover:text-accent-text sm:min-h-0"
-        >
-          <span>{dict.home.openCaseStudy}</span>
-          <ArrowRight
-            size={14}
-            strokeWidth={1.6}
-            aria-hidden="true"
-            className="transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-          />
-        </Link>
-
-        {repoUrl ? (
-          <a
-            href={repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-1 text-fg-subtle transition-colors hover:text-fg sm:min-h-0"
-          >
-            <span>{dict.home.viewRepository}</span>
-            <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" className="rtl:-scale-x-100" />
-          </a>
+        {showInlineClientSpecimen && coverImage ? (
+          <div className="max-w-[360px] sm:max-w-none sm:pt-1">
+            <SpecimenPreview project={project} image={coverImage} variant="row" />
+          </div>
         ) : null}
       </div>
     </article>

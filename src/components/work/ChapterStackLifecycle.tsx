@@ -57,12 +57,12 @@ export function ChapterStackLifecycle({ project }: ChapterStackLifecycleProps) {
               key={group.label.en}
               className="grid gap-1.5 py-3.5 text-sm sm:grid-cols-[190px_minmax(0,1fr)] sm:items-baseline sm:gap-4"
             >
-              <dt className="text-xs font-medium text-fg-subtle">{t(group.label)}</dt>
-              <dd className="flex flex-wrap gap-x-2 gap-y-1.5 text-xs text-fg-muted">
+              <dt className="text-[13px] font-medium text-fg-subtle">{t(group.label)}</dt>
+              <dd className="flex flex-wrap gap-x-2 gap-y-1.5 text-[13px] text-fg-muted">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-[4px] border border-line bg-surface px-2 py-0.5 text-xs text-fg"
+                    className="rounded-[4px] border border-line bg-surface px-2 py-0.5 text-[13px] text-fg"
                   >
                     <bdi dir="ltr">{item}</bdi>
                   </span>

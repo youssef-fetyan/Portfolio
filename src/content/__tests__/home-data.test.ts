@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { SITE_LINKS, getMailtoUrl } from '@/config/links';
+import { PROFILE } from '@/content/profile';
 import { CLIENT_SERVICES } from '@/content/services';
+import { SKILLS_BY_STAGE } from '@/content/skills';
 import { PROJECTS, getMetricById, getOrderedProjects } from '@/data/projects';
-import { normalizeRichTextSpacing } from '@/components/primitives/RichText';
+import { isAtomicCodeToken, normalizeRichTextSpacing } from '@/components/primitives/RichText';
 
 describe('Home data & RichText spacing', () => {
   it('resolves all project cardMetricIds in both modes against live verified metrics', () => {
@@ -40,6 +43,42 @@ describe('Home data & RichText spacing', () => {
     // Must not alter "و" inside regular Arabic words
     expect(normalizeRichTextSpacing('قنوات `Kafka` ومستودعات `SQL`')).toBe(
       'قنوات `Kafka` ومستودعات `SQL`',
+    );
+  });
+
+  it('grounds every Skills Strip item in verified PROFILE or PROJECTS stack entries', () => {
+    const corpus = [
+      ...PROFILE.certifications.flatMap((c) => c.topics),
+      ...PROJECTS.flatMap((p) => p.stack.flatMap((g) => g.items)),
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    expect(SKILLS_BY_STAGE).toHaveLength(6);
+    for (const group of SKILLS_BY_STAGE) {
+      for (const skill of group.skills) {
+        const keywords = skill
+          .replace(/[()]/g, '')
+          .split(/[/\s]+/)
+          .filter((token) => token.length > 2 && token.toLowerCase() !== 'rest' && token.toLowerCase() !== 'api');
+        for (const kw of keywords) {
+          expect(corpus, `Skill token "${kw}" from "${skill}" must exist in PROFILE or PROJECTS`).toContain(
+            kw.toLowerCase(),
+          );
+        }
+      }
+    }
+  });
+
+  it('keeps cron expressions atomic and builds valid WhatsApp and pre-filled mailto links', () => {
+    expect(isAtomicCodeToken('*/5 * * * *')).toBe(true);
+    expect(isAtomicCodeToken('TriggerDagRunOperator')).toBe(true);
+    expect(isAtomicCodeToken('two words')).toBe(false);
+
+    const digits = SITE_LINKS.phone.tel.replace(/\D/g, '');
+    expect(SITE_LINKS.phone.whatsapp).toBe(`https://wa.me/${digits}`);
+    expect(getMailtoUrl('Power BI Inquiry')).toBe(
+      `mailto:${SITE_LINKS.email}?subject=Power%20BI%20Inquiry`,
     );
   });
 });

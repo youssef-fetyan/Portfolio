@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { useApp, useDict } from '@/context/hooks';
+import { useApp, useDict, useT } from '@/context/hooks';
 import { getOrderedProjects, getSpotlightProjects } from '@/data/projects';
 import { cn } from '@/lib/cn';
 import { ProblemRow } from './ProblemRow';
@@ -25,11 +25,13 @@ export function ProblemIndex({
 }: ProblemIndexProps) {
   const { prefs } = useApp();
   const dict = useDict();
+  const t = useT();
   const [spotlightExpanded, setSpotlightExpanded] = useState(false);
 
   const isClient = prefs.mode === 'client';
   const featured = getOrderedProjects(prefs.mode);
   const spotlights = getSpotlightProjects();
+  const primarySpotlight = spotlights[0];
 
   return (
     <section
@@ -41,7 +43,7 @@ export function ProblemIndex({
       <div>
         <h2
           id="work-heading"
-          className="mb-6 text-sm font-medium text-fg-subtle"
+          className="mb-6 text-[13px] font-medium text-fg-subtle"
         >
           {dict.home.featuredHeading}
         </h2>
@@ -53,7 +55,6 @@ export function ProblemIndex({
               project={project}
               indexLabel={formatIndex(index + 1)}
               isActive={activeSlug === project.slug}
-              showMobileClientSpecimen={isClient && index === 0}
               onActivateProject={(slug) => onHoverProject(slug)}
               onSelectReceipt={onSelectReceipt}
             />
@@ -64,26 +65,35 @@ export function ProblemIndex({
       {spotlights.length > 0 ? (
         <div
           id="spotlight"
-          className={cn(
-            'scroll-mt-20 border-t border-line',
-            isClient && !spotlightExpanded ? 'pt-4' : 'pt-8',
-          )}
+          className="scroll-mt-20 border-t border-line-strong/60 pt-8"
         >
           {isClient ? (
-            <div>
+            <div className="rounded-[10px] border border-line bg-surface px-5 py-4 transition-colors hover:border-line-strong">
               <button
                 type="button"
                 aria-expanded={spotlightExpanded}
                 onClick={() => setSpotlightExpanded((prev) => !prev)}
-                className="flex w-full min-h-[44px] cursor-pointer items-center justify-between gap-4 text-start text-sm text-fg-muted transition-colors hover:text-fg"
+                className="flex w-full min-h-[44px] cursor-pointer items-center justify-between gap-4 text-start transition-colors"
               >
-                <span className="inline-flex items-baseline gap-2.5 font-medium">
-                  <span className="num text-xs text-fg-subtle">
-                    <bdi dir="ltr">{formatIndex(featured.length + 1)}</bdi>
-                  </span>
-                  <span>{dict.spotlight.clientLabel}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-accent-text">
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-baseline gap-2 text-[13px]">
+                    <span className="num font-semibold text-fg-subtle">
+                      <bdi dir="ltr">{formatIndex(featured.length + 1)}</bdi>
+                    </span>
+                    <span aria-hidden="true" className="text-line-strong">
+                      ·
+                    </span>
+                    <span className="font-medium text-accent-text">
+                      {dict.spotlight.clientLabel}
+                    </span>
+                  </div>
+                  {primarySpotlight ? (
+                    <p className="text-[0.95rem] font-semibold text-fg">
+                      {t(primarySpotlight.title)}
+                    </p>
+                  ) : null}
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-accent-text">
                   <span>{spotlightExpanded ? dict.spotlight.collapse : dict.spotlight.expand}</span>
                   <ChevronDown
                     size={15}
@@ -114,10 +124,10 @@ export function ProblemIndex({
             </div>
           ) : (
             <div>
-              <h2 className="mb-6 text-sm font-medium text-fg-subtle">
+              <h2 className="mb-6 text-[13px] font-medium text-fg-subtle">
                 {dict.spotlight.recruiterLabel}
               </h2>
-              <div className="divide-y divide-line border-t border-line pt-7">
+              <div className="divide-y divide-line">
                 {spotlights.map((project, idx) => (
                   <ProblemRow
                     key={project.slug}

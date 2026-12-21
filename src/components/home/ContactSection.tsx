@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Download } from 'lucide-react';
-import { SITE_LINKS } from '@/config/links';
+import { ArrowUpRight, Check, Copy, Download, MessageCircle } from 'lucide-react';
+import { SITE_LINKS, getMailtoUrl } from '@/config/links';
 import { PROFILE } from '@/content/profile';
 import { useApp, useDict, useT } from '@/context/hooks';
 import { copyToClipboard } from '@/lib/clipboard';
@@ -42,6 +42,9 @@ export function ContactSection() {
 
   const isClient = prefs.mode === 'client';
   const cvUrl = SITE_LINKS.cv[prefs.lang];
+  const mailtoHref = getMailtoUrl(
+    isClient ? dict.contact.mailtoSubjectClient : dict.contact.mailtoSubjectRecruiter,
+  );
   const externalProfiles: readonly ActiveLinkItem[] = [
     { key: 'github', href: SITE_LINKS.github, label: dict.hero.ctaGithub },
     { key: 'linkedin', href: SITE_LINKS.linkedin, label: dict.hero.ctaLinkedin },
@@ -68,18 +71,18 @@ export function ContactSection() {
 
       <dl className="divide-y divide-line border-y border-line text-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
-          <dt className="text-xs text-fg-subtle">{dict.contact.emailLabel}</dt>
+          <dt className="text-[13px] text-fg-subtle">{dict.contact.emailLabel}</dt>
           <dd className="flex flex-wrap items-center gap-3">
             <a
-              href={`mailto:${SITE_LINKS.email}`}
-              className="font-medium text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-text hover:decoration-accent"
+              href={mailtoHref}
+              className="font-medium text-fg transition-colors hover:text-accent-text hover:underline hover:decoration-accent hover:underline-offset-4"
             >
               <bdi dir="ltr">{SITE_LINKS.email}</bdi>
             </a>
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-line-strong bg-surface px-2.5 text-xs font-medium text-fg-muted transition-colors hover:border-accent hover:text-fg sm:min-h-[30px]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-line-strong bg-surface px-2.5 text-[13px] font-medium text-fg-muted transition-colors hover:border-accent hover:text-fg sm:min-h-[30px]"
             >
               {copyState === 'copied' ? (
                 <Check size={13} strokeWidth={1.8} aria-hidden="true" className="text-accent-text" />
@@ -92,19 +95,29 @@ export function ContactSection() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
-          <dt className="text-xs text-fg-subtle">{dict.contact.phoneLabel}</dt>
-          <dd>
+          <dt className="text-[13px] text-fg-subtle">{dict.contact.phoneLabel}</dt>
+          <dd className="flex flex-wrap items-center gap-3">
             <a
               href={`tel:${SITE_LINKS.phone.tel}`}
               className="num text-fg-muted transition-colors hover:text-fg"
             >
               <bdi dir="ltr">{SITE_LINKS.phone.display}</bdi>
             </a>
+            <a
+              href={SITE_LINKS.phone.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] border border-line-strong bg-surface px-2.5 text-[13px] font-medium text-fg transition-colors hover:border-accent hover:text-accent-text sm:min-h-[30px]"
+            >
+              <MessageCircle size={13} strokeWidth={1.6} aria-hidden="true" />
+              <span>{dict.hero.ctaWhatsapp}</span>
+              <ArrowUpRight size={12} strokeWidth={1.6} aria-hidden="true" className="rtl:-scale-x-100" />
+            </a>
           </dd>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
-          <dt className="text-xs text-fg-subtle">{dict.contact.locationLabel}</dt>
+          <dt className="text-[13px] text-fg-subtle">{dict.contact.locationLabel}</dt>
           <dd className="text-fg-muted">{t(PROFILE.location)}</dd>
         </div>
       </dl>
@@ -135,7 +148,7 @@ export function ContactSection() {
         ) : null}
       </div>
 
-      <div role="status" aria-live="polite" className="min-h-[20px] text-xs text-accent-text">
+      <div role="status" aria-live="polite" className="min-h-[20px] text-[13px] text-accent-text">
         {toastMessage ?? ''}
       </div>
     </section>

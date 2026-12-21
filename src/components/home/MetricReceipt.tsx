@@ -34,8 +34,8 @@ export function MetricReceipt({ receipt, compact = false }: MetricReceiptProps) 
   if (!receipt) {
     return (
       <div className="space-y-1.5">
-        <p className="text-xs font-medium text-fg-subtle">{dict.margin.receiptHeading}</p>
-        <p className="text-xs leading-[1.65] text-fg-muted">{dict.margin.receiptEmpty}</p>
+        <p className="text-[13px] font-medium text-fg-subtle">{dict.margin.receiptHeading}</p>
+        <p className="text-[13px] leading-[1.65] text-fg-muted">{dict.margin.receiptEmpty}</p>
       </div>
     );
   }
@@ -51,13 +51,13 @@ export function MetricReceipt({ receipt, compact = false }: MetricReceiptProps) 
       aria-live="polite"
       className={
         compact
-          ? 'mt-3 space-y-2 rounded-[8px] border border-line bg-surface p-3 text-xs'
-          : 'space-y-2.5 rounded-[8px] border border-line bg-surface p-3.5 text-xs'
+          ? 'mt-3 space-y-2 rounded-[8px] border border-line bg-surface p-3 text-[13px]'
+          : 'space-y-2.5 rounded-[8px] border border-line bg-surface p-3.5 text-[13px]'
       }
     >
       <div className="flex items-baseline justify-between gap-2 border-b border-line pb-2">
         <span className="font-medium text-fg-subtle">{dict.margin.receiptHeading}</span>
-        <span className="num text-xs text-accent-text">{kindLabel}</span>
+        <span className="font-medium text-accent-text">{kindLabel}</span>
       </div>
 
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -79,11 +79,11 @@ export function MetricReceipt({ receipt, compact = false }: MetricReceiptProps) 
         </p>
       ) : null}
 
-      <p className="pt-0.5 text-xs text-fg-subtle">
+      <p className="pt-0.5 text-[13px] text-fg-subtle">
         <span className="me-1.5 font-medium text-fg-muted">
           {receipt.evidence.kind === 'derived' ? dict.margin.formulaLabel : dict.margin.sourceLabel}:
         </span>
-        <span className="num break-all">
+        <span className="num break-all text-xs">
           <bdi dir="ltr">{source.label}</bdi>
         </span>
       </p>

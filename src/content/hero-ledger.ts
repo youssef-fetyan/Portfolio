@@ -179,11 +179,11 @@ export const RECRUITER_LEDGER: RecruiterLedgerData = {
 export const CLIENT_LEDGER: ClientLedgerData = {
   master: {
     id: 'ledger.sales',
-    code: 'TOTAL_SALES',
+    code: 'Total Store Sales',
     value: '£3,302,897.96',
-    label: { en: 'reconciled store sales', ar: 'إجمالي مبيعات مطابَق' },
+    label: { en: 'total store sales', ar: 'إجمالي مبيعات مطابَق' },
     detail: {
-      en: 'Validated across `10` automated SQL assertion sections down to `£0.01` before reaching `Power BI`.',
+      en: 'Checked against raw source records across `10` automated quality checks down to `£0.01` before reaching your `Power BI` report.',
       ar: 'مُدقّق عبر `10` مجموعات اختبارات `SQL` آلية حتى دقة `£0.01` قبل الوصول إلى `Power BI`.',
     },
     tone: 'neutral',
@@ -196,11 +196,11 @@ export const CLIENT_LEDGER: ClientLedgerData = {
   },
   identified: {
     id: 'ledger.identified',
-    code: 'IDENTIFIED · 88.42%',
+    code: 'Tracked Customers · 88.42%',
     value: '£2,920,360.60',
-    label: { en: 'identified customer sales', ar: 'مبيعات العملاء المعرّفين' },
+    label: { en: 'tracked customer sales', ar: 'مبيعات العملاء المعرّفين' },
     detail: {
-      en: 'Attributed across `986` eligible customers powering lifetime (`71.10%`) and `90`-day (`44.00%`) cohort retention.',
+      en: 'Linked to `986` eligible customer accounts to measure lifetime (`71.10%`) and `90`-day (`44.00%`) repeat purchases accurately.',
       ar: 'منسوبة إلى `986` عميلاً مؤهلاً لحساب تكرار الشراء الكلي (`71.10%`) وتكرار `90` يوماً (`44.00%`).',
     },
     tone: 'accent',
@@ -213,11 +213,11 @@ export const CLIENT_LEDGER: ClientLedgerData = {
   },
   unknown: {
     id: 'ledger.unknown',
-    code: 'UNKNOWN · KEY -1',
+    code: 'Guest Checkouts',
     value: '£382,537.36',
-    label: { en: 'unidentified checkout sales', ar: 'مبيعات بلا معرّف عميل' },
+    label: { en: 'guest checkout sales', ar: 'مبيعات بلا معرّف عميل' },
     detail: {
-      en: 'Explicitly separated under `CustomerKey = -1` so revenue stays exact while retention cohorts stay unbiased.',
+      en: 'Separated cleanly from tracked customer accounts so total store revenue stays exact without distorting repeat-purchase rates.',
       ar: 'مفصولة بوضوح تحت `CustomerKey = -1` ليظل إجمالي الإيرادات دقيقاً وتظل مؤشرات الولاء غير مشوّهة.',
     },
     tone: 'neutral',
@@ -230,11 +230,11 @@ export const CLIENT_LEDGER: ClientLedgerData = {
   },
   precision: {
     id: 'ledger.precision',
-    code: 'VARIANCE',
+    code: 'Reconciliation Tolerance',
     value: '£0.01',
-    label: { en: 'contract tolerance gate', ar: 'حد المطابقة المالية' },
+    label: { en: 'audit match tolerance', ar: 'حد المطابقة المالية' },
     detail: {
-      en: 'Automated validation queries confirm warehouse totals match source staging down to `£0.01`.',
+      en: 'Automated validation checks confirm reported dashboard totals match source files within `£0.01`.',
       ar: 'استعلامات تحقق آلية تؤكد تطابق مجاميع المستودع مع البيانات المصدرية حتى `£0.01`.',
     },
     tone: 'zero',

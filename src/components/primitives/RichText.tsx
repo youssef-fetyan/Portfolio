@@ -18,6 +18,11 @@ export function normalizeRichTextSpacing(text: string): string {
 }
 
 const TRAILING_PUNCT_RE = /^([.,:;!?،؛)]+)(.*)$/s;
+const CRON_EXPR_RE = /^[\d*/,-]+(?:\s+[\d*/,-]+){4}$/;
+
+export function isAtomicCodeToken(inner: string): boolean {
+  return CRON_EXPR_RE.test(inner) || (!inner.includes(' ') && inner.length <= 36);
+}
 
 export function RichText({
   text,
@@ -35,7 +40,7 @@ export function RichText({
 
     if (segment.startsWith('`') && segment.endsWith('`') && segment.length > 2) {
       const inner = segment.slice(1, -1);
-      const shouldNowrap = variant === 'display' || (!inner.includes(' ') && inner.length <= 36);
+      const shouldNowrap = variant === 'display' || isAtomicCodeToken(inner);
       const nextSegment = segments[index + 1];
       const punctMatch =
         nextSegment && !nextSegment.startsWith('`')

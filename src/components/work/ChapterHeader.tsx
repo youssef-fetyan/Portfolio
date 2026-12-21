@@ -26,7 +26,7 @@ export function ChapterHeader({ project }: ChapterHeaderProps) {
     <header className="space-y-4 border-b border-line pb-8">
       <nav
         aria-label={dict.chapter.breadcrumbLabel}
-        className="flex flex-wrap items-center gap-2 text-xs text-fg-subtle"
+        className="flex flex-wrap items-center gap-2 text-[13px] text-fg-subtle"
       >
         <Link
           href={pathFor(prefs.lang, prefs.mode)}
@@ -41,10 +41,10 @@ export function ChapterHeader({ project }: ChapterHeaderProps) {
         <span>{prefs.mode === 'client' ? dict.modes.client : dict.modes.recruiter}</span>
       </nav>
 
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-1 text-xs text-fg-subtle">
-        <span>{t(project.archetype)}</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-1 text-[13px] text-fg-subtle">
+        <span className="font-medium text-accent-text">{t(project.archetype)}</span>
         {project.period ? (
-          <span className="num">
+          <span>
             <bdi dir="ltr">{t(project.period)}</bdi>
           </span>
         ) : null}

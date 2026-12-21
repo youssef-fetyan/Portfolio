@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { CLIENT_SERVICES } from '@/content/services';
 import { useApp, useDict, useT } from '@/context/hooks';
 import { getOrderedProjects } from '@/data/projects';
@@ -20,7 +21,7 @@ export function ServicesStrip() {
       aria-labelledby="services-heading"
       className="scroll-mt-20 border-t border-line pt-8 sm:pt-10"
     >
-      <h2 id="services-heading" className="mb-6 text-sm font-medium text-fg-subtle">
+      <h2 id="services-heading" className="mb-6 text-[13px] font-medium text-fg-subtle">
         {dict.services.heading}
       </h2>
 
@@ -40,14 +41,20 @@ export function ServicesStrip() {
               </p>
 
               {proofProjects.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-fg-subtle">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[13px] text-fg-subtle">
                   {proofProjects.map((project) => (
                     <Link
                       key={project.slug}
                       href={pathFor(prefs.lang, 'client', project.slug)}
-                      className="inline-flex min-h-[44px] items-center text-fg-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-accent-text hover:decoration-accent sm:min-h-0"
+                      className="group inline-flex min-h-[44px] items-center gap-1 font-medium text-fg-muted transition-colors duration-150 hover:text-accent-text sm:min-h-0"
                     >
-                      {shortProjectTitle(t(project.title))}
+                      <span>{shortProjectTitle(t(project.title))}</span>
+                      <ArrowRight
+                        size={12}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                        className="transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                      />
                     </Link>
                   ))}
                 </div>

@@ -15,7 +15,7 @@ export function Credentials({ lang, dict }: CredentialsProps) {
       aria-labelledby="credentials-heading"
       className="scroll-mt-20 border-t border-line pt-8 sm:pt-10"
     >
-      <h2 id="credentials-heading" className="mb-6 text-sm font-medium text-fg-subtle">
+      <h2 id="credentials-heading" className="mb-6 text-[13px] font-medium text-fg-subtle">
         {dict.credentials.heading}
       </h2>
 
@@ -25,7 +25,7 @@ export function Credentials({ lang, dict }: CredentialsProps) {
             <h3 className="text-[0.95rem] font-semibold text-fg">
               {PROFILE.education.degree[lang]}
             </h3>
-            <span className="shrink-0 text-xs text-accent-text">
+            <span className="shrink-0 text-[13px] text-accent-text">
               {dict.hero.classOf}{' '}
               <span className="num">
                 <bdi dir="ltr">{PROFILE.education.graduation}</bdi>
@@ -41,7 +41,7 @@ export function Credentials({ lang, dict }: CredentialsProps) {
               <p className="text-[0.95rem] font-medium text-fg text-pretty">
                 <RichText text={cert.program[lang]} />
               </p>
-              <span className="num shrink-0 text-xs text-fg-subtle">
+              <span className="num shrink-0 text-[13px] text-fg-subtle">
                 <bdi dir="ltr">{cert.period}</bdi>
               </span>
             </div>
@@ -51,7 +51,7 @@ export function Credentials({ lang, dict }: CredentialsProps) {
             </p>
 
             {cert.topics.length > 0 ? (
-              <p className="text-xs leading-[1.6] text-fg-subtle">
+              <p className="text-[13px] leading-[1.6] text-fg-subtle">
                 <bdi dir="ltr">{cert.topics.join(' · ')}</bdi>
               </p>
             ) : null}

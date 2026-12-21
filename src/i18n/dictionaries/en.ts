@@ -35,8 +35,10 @@ export interface Dictionary {
   };
   readonly hero: {
     readonly tagline: string;
+    readonly clientTagline: string;
     readonly recruiterRole: string;
     readonly recruiterLead: string;
+    readonly recruiterAvailability: string;
     readonly clientRole: string;
     readonly clientLead: string;
     readonly scopeLabelRecruiter: string;
@@ -48,12 +50,16 @@ export interface Dictionary {
     readonly clientToleranceNote: string;
     readonly classOf: string;
     readonly ctaEmail: string;
+    readonly ctaWhatsapp: string;
     readonly ctaDownloadCv: string;
     readonly ctaGithub: string;
     readonly ctaLinkedin: string;
     readonly ctaUpwork: string;
     readonly ctaKhamsat: string;
     readonly ctaNafezly: string;
+  };
+  readonly skills: {
+    readonly heading: string;
   };
   readonly home: {
     readonly featuredHeading: string;
@@ -116,6 +122,8 @@ export interface Dictionary {
   readonly margin: {
     readonly receiptHeading: string;
     readonly receiptEmpty: string;
+    readonly contextHeading: string;
+    readonly stackLabel: string;
     readonly sourceLabel: string;
     readonly formulaLabel: string;
     readonly previewHeadingRecruiter: string;
@@ -157,6 +165,8 @@ export interface Dictionary {
     readonly locationLabel: string;
     readonly copyEmail: string;
     readonly copiedEmail: string;
+    readonly mailtoSubjectRecruiter: string;
+    readonly mailtoSubjectClient: string;
     readonly toastEmailCopied: string;
     readonly toastCopyFailed: string;
   };
@@ -298,29 +308,35 @@ export const en: Dictionary = {
   },
   hero: {
     tagline: 'Nothing gets dropped silently.',
+    clientTagline: 'Clean data warehouses & Power BI dashboards you can trust.',
     recruiterRole: 'Data Engineer covering the complete Data Lifecycle',
     recruiterLead:
       'One engineering habit across every system — from `Kafka` and `Spark` streams and `PostgreSQL` warehouses to `Oracle` concurrency labs and `Power BI`.',
+    recruiterAvailability: 'Open to Data Engineering Internships',
     clientRole: 'Power BI & Data Warehouse Specialist',
     clientLead:
-      'Executive `Power BI` dashboards and audited `SQL` warehouses where every reported pound reconciles back to source rows.',
+      'I turn raw spreadsheets, exports, and databases into automated `SQL` warehouses and executive `Power BI` reports — so every revenue figure reconciles back to your source records.',
     scopeLabelRecruiter: 'Across the systems',
     scopeLabelClient: 'Selected client systems',
     ledgerAriaRecruiter:
       'Row reconciliation ledger: 170,078 staged invoice lines split into 165,479 valid fact rows and 4,599 audited rejects with zero silent drops',
     ledgerAriaClient:
-      'Revenue reconciliation ledger: £3,302,897.96 total store sales split into £2,920,360.60 identified customer sales and £382,537.36 unknown sales, verified down to £0.01',
+      'Revenue reconciliation ledger: £3,302,897.96 total store sales split into £2,920,360.60 tracked customer sales and £382,537.36 guest checkout sales, verified down to £0.01',
     ledgerHint: 'Hover or tap any branch to inspect its audit rule.',
     ledgerHintMobile: 'Tap any row to inspect its audit rule.',
     clientToleranceNote: 'Reconciled to source staging within `£0.01` across `10` SQL checks.',
     classOf: 'Class of',
     ctaEmail: 'Email me',
+    ctaWhatsapp: 'WhatsApp',
     ctaDownloadCv: 'Download CV',
     ctaGithub: 'GitHub',
     ctaLinkedin: 'LinkedIn',
     ctaUpwork: 'Upwork',
     ctaKhamsat: 'Khamsat',
     ctaNafezly: 'Nafezly',
+  },
+  skills: {
+    heading: 'Verified stack by lifecycle stage',
   },
   home: {
     featuredHeading: 'Six hard problems, worked through',
@@ -383,6 +399,8 @@ export const en: Dictionary = {
   margin: {
     receiptHeading: 'Audit receipt',
     receiptEmpty: 'Hover or tap any underlined figure to inspect its verified source.',
+    contextHeading: 'Active project',
+    stackLabel: 'Stack',
     sourceLabel: 'Source',
     formulaLabel: 'Formula',
     previewHeadingRecruiter: 'System topology',
@@ -429,6 +447,8 @@ export const en: Dictionary = {
     locationLabel: 'Location',
     copyEmail: 'Copy',
     copiedEmail: 'Copied',
+    mailtoSubjectRecruiter: 'Data Engineering Internship Inquiry',
+    mailtoSubjectClient: 'Power BI & Data Warehouse Project Inquiry',
     toastEmailCopied: 'Email copied',
     toastCopyFailed: 'Could not copy email',
   },

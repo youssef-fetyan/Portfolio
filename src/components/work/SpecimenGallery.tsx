@@ -47,8 +47,11 @@ export function SpecimenGallery({ images }: SpecimenGalleryProps) {
         <h2 id="gallery-heading" className="text-sm font-medium text-fg-subtle">
           {dict.chapter.galleryHeading}
         </h2>
-        <span className="num text-xs text-fg-subtle">
-          <bdi dir="ltr">{orderedImages.length}</bdi> {dict.chapter.galleryCountSuffix}
+        <span className="text-[13px] text-fg-subtle">
+          <span className="num">
+            <bdi dir="ltr">{orderedImages.length}</bdi>
+          </span>{' '}
+          {dict.chapter.galleryCountSuffix}
         </span>
       </div>
 

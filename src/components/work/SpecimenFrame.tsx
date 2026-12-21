@@ -27,15 +27,18 @@ export function SpecimenFrame({ image, index, onExpand }: SpecimenFrameProps) {
 
   return (
     <figure className="group rounded-[10px] border border-line bg-surface-2 p-3 transition-colors duration-150 hover:border-line-strong sm:p-4">
-      <div className="mb-2.5 flex items-center justify-between gap-3 text-xs text-fg-subtle">
-        <span className="num font-medium text-fg-muted">
-          {dict.chapter.platePrefix} <bdi dir="ltr">{plateNumber}</bdi>
+      <div className="mb-2.5 flex items-center justify-between gap-3 text-[13px] text-fg-subtle">
+        <span className="font-medium text-fg-muted">
+          {dict.chapter.platePrefix}{' '}
+          <span className="num">
+            <bdi dir="ltr">{plateNumber}</bdi>
+          </span>
         </span>
 
         <button
           type="button"
           onClick={(e) => onExpand(index, e.currentTarget)}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[4px] px-2 text-xs font-medium text-accent-text transition-colors hover:bg-surface hover:text-fg sm:min-h-[28px]"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[4px] px-2 text-[13px] font-medium text-accent-text transition-colors hover:bg-surface hover:text-fg sm:min-h-[28px]"
         >
           <Maximize2 size={12} strokeWidth={1.6} aria-hidden="true" />
           <span>{dict.chapter.expandPlate}</span>
@@ -69,12 +72,14 @@ export function SpecimenFrame({ image, index, onExpand }: SpecimenFrameProps) {
       </button>
 
       <figcaption className="mt-3 space-y-1.5 px-0.5">
-        <p className="text-xs leading-[1.65] text-fg-muted text-pretty rtl:leading-[1.8]">
+        <p className="text-[13px] leading-[1.65] text-fg-muted text-pretty rtl:leading-[1.8]">
           <RichText text={t(image.caption)} />
         </p>
-        <p className="num text-xs text-fg-subtle">
-          <span className="me-1.5 font-sans text-fg-subtle">{dict.chapter.sourcePathLabel}:</span>
-          <bdi dir="ltr">{specimenFileName(image.sourcePath)}</bdi>
+        <p className="text-[13px] text-fg-subtle">
+          <span className="me-1.5 text-fg-subtle">{dict.chapter.sourcePathLabel}:</span>
+          <span className="num text-xs">
+            <bdi dir="ltr">{specimenFileName(image.sourcePath)}</bdi>
+          </span>
         </p>
       </figcaption>
     </figure>

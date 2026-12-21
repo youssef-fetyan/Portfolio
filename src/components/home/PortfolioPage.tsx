@@ -8,6 +8,7 @@ import { HeroLedger } from './HeroLedger';
 import { MarginRail } from './MarginRail';
 import { ProblemIndex } from './ProblemIndex';
 import { ServicesStrip } from './ServicesStrip';
+import { SkillsStrip } from './SkillsStrip';
 import type { ReceiptSelection } from './receipt-types';
 
 export interface PortfolioPageProps {
@@ -104,6 +105,7 @@ export function PortfolioPage({ credentialsSlot }: PortfolioPageProps) {
 
       <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
         <div ref={indexContainerRef} className="min-w-0 space-y-10 sm:space-y-12">
+          {!isClient ? <SkillsStrip /> : null}
           <ProblemIndex
             activeSlug={activeSlug}
             onHoverProject={setHoveredSlug}

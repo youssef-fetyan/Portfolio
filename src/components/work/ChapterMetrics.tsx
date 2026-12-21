@@ -37,7 +37,7 @@ export function ChapterMetrics({ project, onSelectReceipt }: ChapterMetricsProps
 
   return (
     <section aria-labelledby="chapter-metrics-heading" className="border-b border-line py-7">
-      <h2 id="chapter-metrics-heading" className="mb-4 text-xs font-medium text-fg-subtle">
+      <h2 id="chapter-metrics-heading" className="mb-4 text-[13px] font-medium text-fg-subtle">
         {dict.chapter.keyMetricsHeading}
       </h2>
 
@@ -56,7 +56,7 @@ export function ChapterMetrics({ project, onSelectReceipt }: ChapterMetricsProps
                 <bdi dir="ltr">{metric.display}</bdi>
               </button>
             </dd>
-            <dt className="text-xs leading-[1.45] text-fg-subtle">{t(metric.label)}</dt>
+            <dt className="text-[13px] leading-[1.45] text-fg-subtle">{t(metric.label)}</dt>
           </div>
         ))}
       </dl>

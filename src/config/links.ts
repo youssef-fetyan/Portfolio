@@ -5,6 +5,7 @@ export const SITE_LINKS: SiteLinks = {
   phone: {
     display: '+20 101 179 9055',
     tel: '+201011799055',
+    whatsapp: 'https://wa.me/201011799055',
   },
   linkedin: 'https://linkedin.com/in/youssef-fetyan',
   github: 'https://github.com/youssef-fetyan',
@@ -38,4 +39,11 @@ export function getRepoUrl(slug: string): string | null {
 
 export function getPowerBiEmbedUrl(slug: string): string | null {
   return SITE_LINKS.powerBiEmbeds[slug] ?? null;
+}
+
+export function getMailtoUrl(subject?: string): string {
+  if (!subject) {
+    return `mailto:${SITE_LINKS.email}`;
+  }
+  return `mailto:${SITE_LINKS.email}?subject=${encodeURIComponent(subject)}`;
 }

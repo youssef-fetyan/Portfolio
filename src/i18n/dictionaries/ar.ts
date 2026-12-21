@@ -37,9 +37,11 @@ export const ar = {
   },
   hero: {
     tagline: 'لا شيء يضيع بصمت.',
+    clientTagline: 'لا شيء يضيع بصمت.',
     recruiterRole: 'مهندس بيانات يغطي دورة حياة البيانات الكاملة',
     recruiterLead:
       'انضباط هندسي واحد عبر كل الأنظمة — من بث `Kafka` و `Spark` ومستودعات `PostgreSQL` حتى معامل تزامن `Oracle` ولوحات `Power BI`.',
+    recruiterAvailability: 'متاح لفرص التدريب في هندسة البيانات',
     clientRole: 'متخصص `Power BI` ومستودعات البيانات',
     clientLead:
       'لوحات `Power BI` تنفيذية ومستودعات `SQL` مدقّقة يطابق فيها كل رقم في التقرير صفوفه الأصلية بدقة.',
@@ -54,12 +56,16 @@ export const ar = {
     clientToleranceNote: 'مطابَق مع البيانات المصدرية حتى `£0.01` عبر `10` اختبارات `SQL`.',
     classOf: 'تخرّج متوقع',
     ctaEmail: 'راسلني',
+    ctaWhatsapp: 'واتساب',
     ctaDownloadCv: 'السيرة الذاتية',
     ctaGithub: 'GitHub',
     ctaLinkedin: 'LinkedIn',
     ctaUpwork: 'Upwork',
     ctaKhamsat: 'خمسات',
     ctaNafezly: 'نفذلي',
+  },
+  skills: {
+    heading: 'التقنيات حسب دورة حياة البيانات',
   },
   home: {
     featuredHeading: 'ست مشكلات حقيقية، بتفاصيلها',
@@ -122,6 +128,8 @@ export const ar = {
   margin: {
     receiptHeading: 'إيصال التدقيق',
     receiptEmpty: 'مرّر أو انقر على أي رقم مسطّر لمراجعة مصدره الموثّق.',
+    contextHeading: 'المشروع الحالي',
+    stackLabel: 'التقنيات',
     sourceLabel: 'المصدر',
     formulaLabel: 'المعادلة',
     previewHeadingRecruiter: 'مخطط النظام',
@@ -168,6 +176,8 @@ export const ar = {
     locationLabel: 'الموقع',
     copyEmail: 'نسخ',
     copiedEmail: 'تم النسخ',
+    mailtoSubjectRecruiter: 'استفسار حول تدريب هندسة البيانات',
+    mailtoSubjectClient: 'استفسار حول مشروع Power BI ومستودع بيانات',
     toastEmailCopied: 'تم نسخ البريد الإلكتروني',
     toastCopyFailed: 'تعذّر النسخ',
   },

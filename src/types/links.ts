@@ -1,6 +1,7 @@
 export interface PhoneLink {
   readonly display: string;
   readonly tel: string;
+  readonly whatsapp: string;
 }
 
 export interface FreelanceLinks {
