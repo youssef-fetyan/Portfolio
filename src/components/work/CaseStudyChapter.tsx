@@ -30,7 +30,7 @@ export function CaseStudyChapter({ project }: CaseStudyChapterProps) {
   return (
     <main
       id="main-content"
-      className="mx-auto w-full max-w-[1100px] flex-1 px-5 pt-7 pb-20 sm:px-8 sm:pt-12 sm:pb-24"
+      className="mx-auto w-full max-w-[1200px] flex-1 px-5 pt-8 pb-20 sm:px-8 sm:pt-12 sm:pb-24"
     >
       <ChapterHeader project={project} />
 
@@ -47,8 +47,8 @@ export function CaseStudyChapter({ project }: CaseStudyChapterProps) {
               {dict.chapter.overviewHeading}
             </h2>
 
-            <p className="font-display text-[1.45rem] leading-[1.24] font-semibold text-fg text-pretty sm:text-[1.65rem] rtl:leading-[1.34] rtl:font-bold">
-              <RichText text={t(framing.headline)} variant="display" />
+            <p className="text-[1.2rem] leading-[1.35] font-semibold tracking-[-0.015em] text-fg text-pretty sm:text-[1.35rem]">
+              <RichText text={t(framing.headline)} />
             </p>
 
             <ul className="space-y-3 text-sm leading-[1.7] text-fg-muted rtl:leading-[1.85]">

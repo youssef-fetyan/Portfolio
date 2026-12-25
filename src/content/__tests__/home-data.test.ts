@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { SITE_LINKS, getMailtoUrl } from '@/config/links';
+import { LINEAGE_NODES } from '@/content/lineage-hero';
 import { PROFILE } from '@/content/profile';
 import { CLIENT_SERVICES } from '@/content/services';
 import { SKILLS_BY_STAGE } from '@/content/skills';
-import { PROJECTS, getMetricById, getOrderedProjects } from '@/data/projects';
+import { PROJECTS, getMetricById, getOrderedProjects, getProjectBySlug } from '@/data/projects';
 import { isAtomicCodeToken, normalizeRichTextSpacing } from '@/components/primitives/RichText';
 
 describe('Home data & RichText spacing', () => {
@@ -80,5 +81,13 @@ describe('Home data & RichText spacing', () => {
     expect(getMailtoUrl('Power BI Inquiry')).toBe(
       `mailto:${SITE_LINKS.email}?subject=Power%20BI%20Inquiry`,
     );
+  });
+
+  it('links every Hero Lineage Canvas node to a real registered project', () => {
+    expect(LINEAGE_NODES).toHaveLength(9);
+    for (const node of LINEAGE_NODES) {
+      const target = getProjectBySlug(node.projectSlug);
+      expect(target, `Lineage node ${node.id} must link to a real project`).toBeDefined();
+    }
   });
 });

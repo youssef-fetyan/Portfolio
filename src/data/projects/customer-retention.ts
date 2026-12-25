@@ -391,7 +391,7 @@ export const customerRetention = {
           measures: ['totalSales', 'identifiedSales'],
           respondsTo: ['year'],
           note: {
-            en: 'Brass: Total Store Sales (`£3,302,897.96`). Slate: Identified Customer Sales (`£2,920,360.60`, `88.42%`). Note Dec 2011 closes on Dec 9.',
+            en: 'Blue: Total Store Sales (`£3,302,897.96`). Sage: Identified Customer Sales (`£2,920,360.60`, `88.42%`). Note Dec 2011 closes on Dec 9.',
             ar: 'النحاسي: إجمالي مبيعات المتجر (`£3,302,897.96`). الأزرق الرمادي: مبيعات العملاء المعرّفين (`£2,920,360.60` بنسبة `88.42%`). ديسمبر 2011 ينتهي في 9 ديسمبر.',
           },
         },

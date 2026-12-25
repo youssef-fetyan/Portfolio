@@ -63,8 +63,8 @@ export function SpecimenPreview({
         className={cn(
           'overflow-hidden rounded-[6px] border',
           isLightSurface
-            ? 'border-line dark:border-specimen-rim'
-            : 'border-line-strong/60 bg-cta p-1.5 dark:bg-transparent dark:p-0',
+            ? 'border-specimen-rim'
+            : 'border-line-strong/60 bg-code-bg',
         )}
       >
         <Image

@@ -10,14 +10,14 @@ import {
 import type { Project } from '@/types/content';
 
 describe('command-items (registry-driven Ctrl+K palette)', () => {
-  it('builds all 6 projects in active mode order and preserves locale + mode in hrefs', () => {
-    const recruiterItems = buildCommandItems({
+  it('builds all 6 projects in hiring order with clean /work/[slug] hrefs', () => {
+    const items = buildCommandItems({
       lang: 'en',
       mode: 'recruiter',
       theme: 'dark',
       dict: getDictionary('en'),
     });
-    const projectIds = recruiterItems.filter((i) => i.group === 'projects').map((i) => i.id);
+    const projectIds = items.filter((i) => i.group === 'projects').map((i) => i.id);
     expect(projectIds).toEqual([
       'project:maritime-lambda',
       'project:clinic-queue',
@@ -27,27 +27,14 @@ describe('command-items (registry-driven Ctrl+K palette)', () => {
       'project:oracle-concurrency-lab',
     ]);
 
-    const firstRecruiter = recruiterItems[0];
-    expect(firstRecruiter?.action).toEqual({
+    const first = items[0];
+    expect(first?.action).toEqual({
       kind: 'navigate',
-      href: '/en/work/maritime-lambda',
-    });
-
-    const clientArItems = buildCommandItems({
-      lang: 'ar',
-      mode: 'client',
-      theme: 'light',
-      dict: getDictionary('ar'),
-    });
-    const firstClientProject = clientArItems.find((i) => i.group === 'projects');
-    expect(firstClientProject?.id).toBe('project:customer-retention');
-    expect(firstClientProject?.action).toEqual({
-      kind: 'navigate',
-      href: '/ar/client/work/customer-retention',
+      href: '/work/maritime-lambda',
     });
   });
 
-  it('matches bilingual English and Arabic queries across title, stack, triggers, and metrics', () => {
+  it('matches queries across title, stack, triggers, and metrics', () => {
     const items = buildCommandItems({
       lang: 'en',
       mode: 'recruiter',
@@ -55,13 +42,9 @@ describe('command-items (registry-driven Ctrl+K palette)', () => {
       dict: getDictionary('en'),
     });
 
-    const kafkaMatches = filterCommandItems(items, 'كافكا').map((i) => i.id);
+    const kafkaMatches = filterCommandItems(items, 'kafka').map((i) => i.id);
     expect(kafkaMatches).toContain('project:maritime-lambda');
     expect(kafkaMatches).toContain('project:clinic-queue');
-
-    const powerBiMatches = filterCommandItems(items, 'باور بي آي').map((i) => i.id);
-    expect(powerBiMatches).toContain('project:customer-retention');
-    expect(powerBiMatches).toContain('project:bank-loan-risk');
 
     const deadlockMatches = filterCommandItems(items, 'ORA-00060').map((i) => i.id);
     expect(deadlockMatches).toEqual(['project:oracle-concurrency-lab']);
@@ -84,11 +67,12 @@ describe('command-items (registry-driven Ctrl+K palette)', () => {
     expect(defaultItems.some((i) => i.id === 'link:upwork')).toBe(false);
     expect(defaultItems.some((i) => i.id === 'link:github')).toBe(true);
     expect(defaultItems.some((i) => i.id === 'link:linkedin')).toBe(true);
+    expect(defaultItems.some((i) => i.id === 'link:whatsapp')).toBe(true);
 
     const populatedItems = buildCommandItems({
       lang: 'en',
-      mode: 'client',
-      theme: 'light',
+      mode: 'recruiter',
+      theme: 'dark',
       dict: getDictionary('en'),
       links: {
         ...SITE_LINKS,
@@ -159,9 +143,8 @@ describe('command-items (registry-driven Ctrl+K palette)', () => {
     expect(matches[0]?.badge).toBe('42');
   });
 
-  it('formats singular, dual, and plural result counts accurately in English and Arabic', () => {
+  it('formats singular and plural result counts accurately in English', () => {
     const enDict = getDictionary('en');
-    const arDict = getDictionary('ar');
 
     expect(formatCommandResultCount(0, 'en', enDict)).toEqual({
       countText: '0',
@@ -174,39 +157,6 @@ describe('command-items (registry-driven Ctrl+K palette)', () => {
     expect(formatCommandResultCount(2, 'en', enDict)).toEqual({
       countText: '2',
       label: 'matching items',
-    });
-    expect(formatCommandResultCount(12, 'en', enDict)).toEqual({
-      countText: '12',
-      label: 'matching items',
-    });
-
-    expect(formatCommandResultCount(0, 'ar', arDict)).toEqual({
-      countText: '0',
-      label: 'نتائج مطابقة',
-    });
-    expect(formatCommandResultCount(1, 'ar', arDict)).toEqual({
-      countText: null,
-      label: 'نتيجة واحدة مطابقة',
-    });
-    expect(formatCommandResultCount(2, 'ar', arDict)).toEqual({
-      countText: null,
-      label: 'نتيجتان مطابقتان',
-    });
-    expect(formatCommandResultCount(3, 'ar', arDict)).toEqual({
-      countText: '3',
-      label: 'نتائج مطابقة',
-    });
-    expect(formatCommandResultCount(10, 'ar', arDict)).toEqual({
-      countText: '10',
-      label: 'نتائج مطابقة',
-    });
-    expect(formatCommandResultCount(11, 'ar', arDict)).toEqual({
-      countText: '11',
-      label: 'نتيجة مطابقة',
-    });
-    expect(formatCommandResultCount(12, 'ar', arDict)).toEqual({
-      countText: '12',
-      label: 'نتيجة مطابقة',
     });
   });
 });

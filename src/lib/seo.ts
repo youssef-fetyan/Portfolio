@@ -1,10 +1,10 @@
 import type { Metadata, MetadataRoute } from 'next';
 import { SITE_LINKS, getRepoUrl } from '@/config/links';
-import { LOCALES, SITE_META } from '@/config/site';
+import { SITE_META } from '@/config/site';
 import { CURATED_ASSETS } from '@/content/assets.generated';
 import { PROFILE } from '@/content/profile';
 import { PROJECTS } from '@/data/projects';
-import { oppositeLocale, pathFor } from '@/i18n/config';
+import { pathFor } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { stripBackticks } from '@/lib/project-helpers';
 import type { Locale, Mode } from '@/types/app';
@@ -36,17 +36,17 @@ export function getSiteOrigin(
 }
 
 export function buildHomeMetadata(
-  lang: Locale,
-  mode: Mode,
+  lang: Locale = 'en',
+  mode: Mode = 'recruiter',
   origin: string = getSiteOrigin(),
 ): Metadata {
-  const dict = getDictionary(lang);
-  const role = PROFILE.identity[mode][lang];
-  const title = `${PROFILE.name[lang]} — ${role}`;
-  const description = stripBackticks(
-    mode === 'client' ? dict.hero.clientLead : dict.hero.recruiterLead,
-  );
-  const canonicalPath = pathFor(lang, mode);
+  void lang;
+  void mode;
+  const dict = getDictionary('en');
+  const role = PROFILE.identity.recruiter.en;
+  const title = `${PROFILE.name.en} — ${role}`;
+  const description = stripBackticks(dict.hero.recruiterLead);
+  const canonicalPath = pathFor('en', 'recruiter');
 
   return {
     metadataBase: new URL(origin),
@@ -54,20 +54,14 @@ export function buildHomeMetadata(
     description,
     alternates: {
       canonical: canonicalPath,
-      languages: {
-        en: pathFor('en', mode),
-        ar: pathFor('ar', mode),
-        'x-default': pathFor('en', mode),
-      },
     },
     openGraph: {
       title,
       description,
       url: canonicalPath,
-      siteName: SITE_META.ownerName[lang],
+      siteName: SITE_META.ownerName.en,
       type: 'website',
-      locale: lang === 'ar' ? 'ar_EG' : 'en_US',
-      alternateLocale: lang === 'ar' ? 'en_US' : 'ar_EG',
+      locale: 'en_US',
     },
     twitter: {
       card: 'summary_large_image',
@@ -79,13 +73,15 @@ export function buildHomeMetadata(
 
 export function buildChapterMetadata(
   project: Project,
-  lang: Locale,
-  mode: Mode,
+  lang: Locale = 'en',
+  mode: Mode = 'recruiter',
   origin: string = getSiteOrigin(),
 ): Metadata {
-  const title = `${project.title[lang]} — ${PROFILE.name[lang]}`;
-  const description = stripBackticks(project.framing[mode].summary[lang]);
-  const canonicalPath = pathFor(lang, mode, project.slug);
+  void lang;
+  void mode;
+  const title = `${project.title.en} — ${PROFILE.name.en}`;
+  const description = stripBackticks(project.framing.recruiter.summary.en);
+  const canonicalPath = pathFor('en', 'recruiter', project.slug);
   const coverImage = project.gallery.find((img) => img.role === 'cover') ?? project.gallery[0];
   const coverAsset = coverImage ? ASSET_MAP[coverImage.assetId] : undefined;
 
@@ -96,7 +92,7 @@ export function buildChapterMetadata(
             url: coverAsset.src,
             width: coverAsset.width,
             height: coverAsset.height,
-            alt: coverImage.caption[lang],
+            alt: coverImage.caption.en,
           },
         ]
       : undefined;
@@ -107,20 +103,14 @@ export function buildChapterMetadata(
     description,
     alternates: {
       canonical: canonicalPath,
-      languages: {
-        en: pathFor('en', mode, project.slug),
-        ar: pathFor('ar', mode, project.slug),
-        'x-default': pathFor('en', mode, project.slug),
-      },
     },
     openGraph: {
       title,
       description,
       url: canonicalPath,
-      siteName: SITE_META.ownerName[lang],
+      siteName: SITE_META.ownerName.en,
       type: 'article',
-      locale: lang === 'ar' ? 'ar_EG' : 'en_US',
-      alternateLocale: lang === 'ar' ? 'en_US' : 'ar_EG',
+      locale: 'en_US',
       ...(ogImages ? { images: ogImages } : {}),
     },
     twitter: {
@@ -136,52 +126,33 @@ export function buildSitemapEntries(
   projects: readonly Project[] = PROJECTS,
   origin: string = getSiteOrigin(),
 ): MetadataRoute.Sitemap {
-  const entries: MetadataRoute.Sitemap = [];
-  const modes: readonly Mode[] = ['recruiter', 'client'];
-
-  for (const mode of modes) {
-    for (const lang of LOCALES) {
-      entries.push({
-        url: `${origin}${pathFor(lang, mode)}`,
-        changeFrequency: 'monthly',
-        priority: mode === 'recruiter' ? 1.0 : 0.9,
-        alternates: {
-          languages: {
-            en: `${origin}${pathFor('en', mode)}`,
-            ar: `${origin}${pathFor('ar', mode)}`,
-          },
-        },
-      });
-    }
-  }
+  const entries: MetadataRoute.Sitemap = [
+    {
+      url: `${origin}/`,
+      changeFrequency: 'monthly',
+      priority: 1.0,
+    },
+  ];
 
   for (const project of projects) {
-    for (const mode of modes) {
-      for (const lang of LOCALES) {
-        entries.push({
-          url: `${origin}${pathFor(lang, mode, project.slug)}`,
-          changeFrequency: 'monthly',
-          priority: mode === 'recruiter' ? 0.8 : 0.7,
-          alternates: {
-            languages: {
-              en: `${origin}${pathFor('en', mode, project.slug)}`,
-              ar: `${origin}${pathFor('ar', mode, project.slug)}`,
-            },
-          },
-        });
-      }
-    }
+    entries.push({
+      url: `${origin}${pathFor('en', 'recruiter', project.slug)}`,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    });
   }
 
   return entries;
 }
 
 export function buildPersonJsonLd(
-  lang: Locale,
-  mode: Mode,
+  lang: Locale = 'en',
+  mode: Mode = 'recruiter',
   origin: string = getSiteOrigin(),
   projects: readonly Project[] = PROJECTS,
 ): Readonly<Record<string, unknown>> {
+  void lang;
+  void mode;
   const sameAs = [
     SITE_LINKS.github,
     SITE_LINKS.linkedin,
@@ -200,10 +171,9 @@ export function buildPersonJsonLd(
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: PROFILE.name[lang],
-    alternateName: PROFILE.name[oppositeLocale(lang)],
-    jobTitle: PROFILE.identity[mode][lang],
-    url: `${origin}${pathFor(lang, mode)}`,
+    name: PROFILE.name.en,
+    jobTitle: PROFILE.identity.recruiter.en,
+    url: `${origin}/`,
     email: `mailto:${SITE_LINKS.email}`,
     address: {
       '@type': 'PostalAddress',
@@ -213,7 +183,7 @@ export function buildPersonJsonLd(
     },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
-      name: PROFILE.education.institution[lang],
+      name: PROFILE.education.institution.en,
     },
     sameAs,
     knowsAbout,
@@ -222,31 +192,33 @@ export function buildPersonJsonLd(
 
 export function buildChapterJsonLd(
   project: Project,
-  lang: Locale,
-  mode: Mode,
+  lang: Locale = 'en',
+  mode: Mode = 'recruiter',
   origin: string = getSiteOrigin(),
 ): Readonly<Record<string, unknown>> {
+  void lang;
+  void mode;
   const repoUrl = getRepoUrl(project.slug);
-  const url = `${origin}${pathFor(lang, mode, project.slug)}`;
-  const headline = stripBackticks(project.framing[mode].question[lang]);
-  const description = stripBackticks(project.framing[mode].summary[lang]);
+  const url = `${origin}${pathFor('en', 'recruiter', project.slug)}`;
+  const headline = stripBackticks(project.framing.recruiter.question.en);
+  const description = stripBackticks(project.framing.recruiter.summary.en);
   const keywords = project.stack.flatMap((g) => g.items);
 
   const author = {
     '@type': 'Person',
-    name: PROFILE.name[lang],
-    url: `${origin}${pathFor(lang, mode)}`,
+    name: PROFILE.name.en,
+    url: `${origin}/`,
   };
 
   if (repoUrl) {
     return {
       '@context': 'https://schema.org',
       '@type': 'SoftwareSourceCode',
-      name: project.title[lang],
+      name: project.title.en,
       description,
       url,
       codeRepository: repoUrl,
-      inLanguage: lang,
+      inLanguage: 'en',
       author,
       keywords,
     };
@@ -256,10 +228,10 @@ export function buildChapterJsonLd(
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline,
-    name: project.title[lang],
+    name: project.title.en,
     description,
     url,
-    inLanguage: lang,
+    inLanguage: 'en',
     author,
     keywords,
   };

@@ -23,34 +23,21 @@ describe('seo metadata, sitemap, and JSON-LD helpers', () => {
     expect(getSiteOrigin({})).toBe('https://youssef-fetyan.vercel.app');
   });
 
-  it('generates all 28 static sitemap URLs with bilingual hreflang alternates', () => {
+  it('generates all 7 canonical English-only sitemap URLs (home + 6 chapters)', () => {
     const entries = buildSitemapEntries(PROJECTS, 'https://example.com');
-    // 2 locales * 2 home modes (4) + 6 projects * 2 modes * 2 locales (24) = 28
-    expect(entries).toHaveLength(28);
-    expect(entries.some((e) => e.url === 'https://example.com/en')).toBe(true);
-    expect(entries.some((e) => e.url === 'https://example.com/ar/client')).toBe(true);
-    expect(entries.some((e) => e.url === 'https://example.com/en/work/maritime-lambda')).toBe(true);
-    expect(entries.some((e) => e.url === 'https://example.com/ar/client/work/oracle-concurrency-lab')).toBe(
+    expect(entries).toHaveLength(7);
+    expect(entries.some((e) => e.url === 'https://example.com/')).toBe(true);
+    expect(entries.some((e) => e.url === 'https://example.com/work/maritime-lambda')).toBe(true);
+    expect(entries.some((e) => e.url === 'https://example.com/work/oracle-concurrency-lab')).toBe(
       true,
     );
-
-    const first = entries[0];
-    expect(first?.alternates?.languages).toEqual({
-      en: 'https://example.com/en',
-      ar: 'https://example.com/ar',
-    });
   });
 
-  it('builds home metadata with canonical, hreflang, OpenGraph, and Twitter card', () => {
-    const meta = buildHomeMetadata('ar', 'client', 'https://example.com');
+  it('builds home metadata with canonical root URL, OpenGraph, and Twitter card', () => {
+    const meta = buildHomeMetadata('en', 'recruiter', 'https://example.com');
     expect(meta.metadataBase?.toString()).toBe('https://example.com/');
-    expect(meta.alternates?.canonical).toBe('/ar/client');
-    expect(meta.alternates?.languages).toEqual({
-      en: '/en/client',
-      ar: '/ar/client',
-      'x-default': '/en/client',
-    });
-    expect(meta.openGraph?.locale).toBe('ar_EG');
+    expect(meta.alternates?.canonical).toBe('/');
+    expect(meta.openGraph?.locale).toBe('en_US');
     expect(meta.twitter).toBeDefined();
   });
 
@@ -61,12 +48,12 @@ describe('seo metadata, sitemap, and JSON-LD helpers', () => {
     expect(bankLoan).toBeDefined();
     if (!retention || !bankLoan) return;
 
-    const retentionMeta = buildChapterMetadata(retention, 'en', 'client', 'https://example.com');
-    expect(retentionMeta.alternates?.canonical).toBe('/en/client/work/customer-retention');
+    const retentionMeta = buildChapterMetadata(retention, 'en', 'recruiter', 'https://example.com');
+    expect(retentionMeta.alternates?.canonical).toBe('/work/customer-retention');
     expect(retentionMeta.openGraph?.images).toBeDefined();
 
     const bankMeta = buildChapterMetadata(bankLoan, 'en', 'recruiter', 'https://example.com');
-    expect(bankMeta.alternates?.canonical).toBe('/en/work/bank-loan-risk');
+    expect(bankMeta.alternates?.canonical).toBe('/work/bank-loan-risk');
     expect(bankMeta.openGraph?.images).toBeUndefined();
   });
 
@@ -89,9 +76,9 @@ describe('seo metadata, sitemap, and JSON-LD helpers', () => {
       'https://github.com/youssef-fetyan/maritime-vessel-traffic-platform',
     );
 
-    const oracleLd = buildChapterJsonLd(oracle, 'ar', 'recruiter', 'https://example.com');
+    const oracleLd = buildChapterJsonLd(oracle, 'en', 'recruiter', 'https://example.com');
     expect(oracleLd['@type']).toBe('TechArticle');
     expect(oracleLd.codeRepository).toBeUndefined();
-    expect(oracleLd.inLanguage).toBe('ar');
+    expect(oracleLd.inLanguage).toBe('en');
   });
 });

@@ -2,60 +2,50 @@
 
 import Link from 'next/link';
 import { SITE_META } from '@/config/site';
-import { useApp } from '@/context/hooks';
-import { pathFor } from '@/i18n/config';
-import { ModeToggle } from './ModeToggle';
-import { LangToggle } from './LangToggle';
-import { ThemeToggle } from './ThemeToggle';
 import { CommandTrigger } from '@/components/command/CommandTrigger';
 
-export function SiteHeader() {
-  const { prefs } = useApp();
-  const isAr = prefs.lang === 'ar';
+const NAV_LINKS = [
+  { href: '/#architecture', label: 'Architecture' },
+  { href: '/#systems', label: 'Systems' },
+  { href: '/#credentials', label: 'Credentials' },
+  { href: '/#contact', label: 'Contact' },
+] as const;
 
+export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1100px] items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-3 sm:px-8 sm:py-3">
+    <header className="sticky top-0 z-30 border-b border-line bg-bg/92 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <Link
-          href={pathFor(prefs.lang, prefs.mode)}
-          className="inline-flex min-h-[44px] shrink-0 items-baseline gap-2.5 whitespace-nowrap text-fg transition-colors duration-150 hover:text-accent-text sm:min-h-0"
+          href="/"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap text-fg transition-colors duration-150 hover:text-accent-text sm:min-h-0"
         >
-          {isAr ? (
-            <>
-              <span className="font-display text-[1.35rem] leading-none font-bold sm:text-[1.5rem]">
-                {SITE_META.shortName.ar}
-              </span>
-              <span aria-hidden="true" className="hidden h-3.5 w-px bg-line-strong sm:inline-block" />
-              <span
-                lang="en"
-                dir="ltr"
-                className="font-display hidden text-[1.3rem] leading-none font-semibold text-fg-muted sm:inline"
-              >
-                {SITE_META.shortName.en}
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="font-display text-[1.12rem] leading-none font-semibold sm:text-[1.45rem]">
-                {SITE_META.shortName.en}
-              </span>
-              <span aria-hidden="true" className="hidden h-3.5 w-px bg-line-strong sm:inline-block" />
-              <span
-                lang="ar"
-                dir="rtl"
-                className="font-display hidden text-[1.4rem] leading-none font-bold text-fg-muted sm:inline"
-              >
-                {SITE_META.shortName.ar}
-              </span>
-            </>
-          )}
+          <span className="num inline-flex h-7 w-7 items-center justify-center rounded-[6px] border border-line-strong bg-surface-2 text-xs font-semibold text-accent-text">
+            YF
+          </span>
+          <span className="text-[0.95rem] font-semibold tracking-[-0.015em] text-fg">
+            {SITE_META.shortName.en}
+          </span>
+          <span aria-hidden="true" className="hidden h-3.5 w-px bg-line-strong sm:inline-block" />
+          <span className="hidden text-[13px] text-fg-subtle sm:inline">Data Engineer</span>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-6 text-[13px] font-medium text-fg-muted md:flex"
+        >
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="transition-colors duration-150 hover:text-fg"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-2">
           <CommandTrigger />
-          <ModeToggle />
-          <LangToggle />
-          <ThemeToggle />
         </div>
       </div>
     </header>

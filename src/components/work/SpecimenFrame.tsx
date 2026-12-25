@@ -52,8 +52,8 @@ export function SpecimenFrame({ image, index, onExpand }: SpecimenFrameProps) {
         className={cn(
           'block w-full cursor-zoom-in overflow-hidden rounded-[6px] border text-start focus-visible:outline-2 focus-visible:outline-accent',
           isLightSurface
-            ? 'border-line bg-surface dark:border-specimen-rim'
-            : 'border-line-strong/60 bg-cta p-2 dark:bg-transparent dark:p-0',
+            ? 'border-specimen-rim bg-surface'
+            : 'border-line-strong/60 bg-code-bg',
         )}
       >
         <Image

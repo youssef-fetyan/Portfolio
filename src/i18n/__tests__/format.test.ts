@@ -22,21 +22,19 @@ describe('i18n Latin-digit formatters', () => {
 });
 
 describe('case-study-aware route helpers', () => {
-  it('builds home and case-study paths across locales and modes', () => {
-    expect(pathFor('en', 'recruiter')).toBe('/en');
-    expect(pathFor('ar', 'client')).toBe('/ar/client');
-    expect(pathFor('en', 'recruiter', 'maritime-lambda')).toBe('/en/work/maritime-lambda');
-    expect(pathFor('ar', 'client', 'customer-retention')).toBe('/ar/client/work/customer-retention');
+  it('builds canonical root and /work/[slug] paths', () => {
+    expect(pathFor('en', 'recruiter')).toBe('/');
+    expect(pathFor('en', 'recruiter', 'maritime-lambda')).toBe('/work/maritime-lambda');
+    expect(pathFor('en', 'recruiter', 'customer-retention')).toBe('/work/customer-retention');
   });
 
-  it('extracts mode and work slug accurately across nested routes', () => {
-    expect(modeFromPathname('/en')).toBe('recruiter');
-    expect(modeFromPathname('/ar/work/clinic-queue')).toBe('recruiter');
-    expect(modeFromPathname('/en/client')).toBe('client');
-    expect(modeFromPathname('/ar/client/work/customer-retention')).toBe('client');
+  it('extracts work slug accurately across canonical and legacy paths', () => {
+    expect(modeFromPathname('/')).toBe('recruiter');
+    expect(modeFromPathname('/work/clinic-queue')).toBe('recruiter');
 
+    expect(workSlugFromPathname('/')).toBeUndefined();
     expect(workSlugFromPathname('/en')).toBeUndefined();
-    expect(workSlugFromPathname('/ar/client')).toBeUndefined();
+    expect(workSlugFromPathname('/work/maritime-lambda')).toBe('maritime-lambda');
     expect(workSlugFromPathname('/en/work/maritime-lambda')).toBe('maritime-lambda');
     expect(workSlugFromPathname('/ar/client/work/olist-pipeline')).toBe('olist-pipeline');
   });

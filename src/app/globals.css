@@ -2,74 +2,45 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Default Dark Theme — Ink-Lapis (OKLCH calibrated, WCAG 2.2 AA verified) */
+/* Calm Muted Blueprint Dark Mode — Direction B (WCAG 2.2 AA calibrated) */
 :root,
 :root[data-theme="dark"] {
-  --bg: #0B121D;
-  --surface: #121926;
-  --surface-hover: #172030;
-  --surface-2: #1A2230;
-  --line: #283040;
-  --line-strong: #656F81;
-  --fg: #EFEBE2;
-  --fg-muted: #B9BEC7;
-  --fg-subtle: #999FA9;
+  --bg: #0A0F17;
+  --surface: #101722;
+  --surface-hover: #192536;
+  --surface-2: #162030;
+  --code-bg: #0C121C;
+  --line: #1E2A3B;
+  --line-strong: #2E3F57;
+  --fg: #E2E8F0;
+  --fg-muted: #98A6BA;
+  --fg-subtle: #7C8EA6;
 
-  /* Semantic Data Ink (unified across modes) */
-  --accent: #DBB87E;
-  --accent-text: #DBB87E;
-  --accent-fg: #0B121D;
-  --accent-soft: color-mix(in oklab, #DBB87E 12%, transparent);
-  --accent-2: #8FB3CE;
-  --danger: #E18A77;
-  --danger-soft: color-mix(in oklab, #E18A77 12%, transparent);
+  /* Semantic Telemetry Ink (Calm, Desaturated, Zero Glare) */
+  --accent: #6B9BF2;
+  --accent-text: #6B9BF2;
+  --accent-fg: #0A0F17;
+  --accent-soft: color-mix(in oklab, #6B9BF2 10%, transparent);
+  --accent-border: #3A64A3;
+  --accent-2: #5DA892;
+  --verified: #5DA892;
+  --verified-soft: color-mix(in oklab, #5DA892 12%, transparent);
+  --danger: #C47986;
+  --danger-soft: color-mix(in oklab, #C47986 12%, transparent);
 
-  /* Crisp Monochrome Controls */
-  --cta: #EFEBE2;
-  --cta-fg: #0B121D;
-  --cta-hover: #DED8CB;
+  /* Calm Deep Cobalt Primary CTA */
+  --cta: #2B5A9E;
+  --cta-fg: #EEF4FC;
+  --cta-hover: #3569B4;
 
-  /* Specimen Framing */
-  --specimen-bezel: #1A2230;
-  --specimen-rim: color-mix(in oklab, #656F81 55%, transparent);
+  /* Archival Specimen Framing */
+  --specimen-bezel: #162030;
+  --specimen-rim: color-mix(in oklab, #2E3F57 65%, transparent);
 
   /* Typography — 100% SIL OFL next/font/google stack */
-  --font-active: var(--font-plex-sans-arabic, "IBM Plex Sans Arabic"), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-active: var(--font-schibsted, "Schibsted Grotesk"), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   color-scheme: dark;
-}
-
-/* First-Class Alternate — Warm Paper (OKLCH calibrated, WCAG 2.2 AA verified) */
-:root[data-theme="light"] {
-  --bg: #F9F7F3;
-  --surface: #FFFFFF;
-  --surface-hover: #F3F0EA;
-  --surface-2: #F0EDE8;
-  --line: #DEDAD3;
-  --line-strong: #757168;
-  --fg: #161E2C;
-  --fg-muted: #3A4250;
-  --fg-subtle: #4B5361;
-
-  /* Semantic Data Ink */
-  --accent: #84591A;
-  --accent-text: #84591A;
-  --accent-fg: #F9F7F3;
-  --accent-soft: color-mix(in oklab, #84591A 10%, transparent);
-  --accent-2: #2D5876;
-  --danger: #A43C2F;
-  --danger-soft: color-mix(in oklab, #A43C2F 10%, transparent);
-
-  /* Crisp Monochrome Controls */
-  --cta: #161E2C;
-  --cta-fg: #F9F7F3;
-  --cta-hover: #263144;
-
-  /* Specimen Framing */
-  --specimen-bezel: #161E2C;
-  --specimen-rim: #DEDAD3;
-
-  color-scheme: light;
 }
 
 @theme inline {
@@ -77,6 +48,7 @@
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --color-surface-2: var(--surface-2);
+  --color-code-bg: var(--code-bg);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-fg: var(--fg);
@@ -89,12 +61,15 @@
   --color-accent-text: var(--accent-text);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
   --color-accent-2: var(--accent-2);
+  --color-verified: var(--verified);
+  --color-verified-soft: var(--verified-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-specimen-rim: var(--specimen-rim);
 
-  --font-display: var(--font-markazi, "Markazi Text"), "Times New Roman", Georgia, serif;
+  --font-display: var(--font-active);
   --font-sans: var(--font-active);
   --font-mono: var(--font-plex-mono, "IBM Plex Mono"), ui-monospace, SFMono-Regular, monospace;
 
@@ -122,10 +97,6 @@
     overflow-x: clip;
   }
 
-  :root:lang(ar) body {
-    line-height: 1.85;
-  }
-
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -142,26 +113,26 @@
   font-variant-numeric: tabular-nums slashed-zero;
 }
 
-/* Dotted receipt underline — visually distinct from solid links in both themes */
+/* Dotted receipt underline — visually distinct from solid navigation links */
 .receipt-underline {
   border-bottom: 1.5px dotted var(--accent);
   padding-bottom: 1px;
 }
 
-/* Gentle 5% white-point softening for bright light-UI captures resting on dark mode */
-:root[data-theme="dark"] .specimen-light-img {
-  filter: brightness(0.95) contrast(1.02);
+/* Gentle white-point softening for bright light-UI captures resting on dark mode */
+.specimen-light-img {
+  filter: brightness(0.93) contrast(1.02);
   transition: filter 180ms ease-out;
 }
 
-:root[data-theme="dark"] .specimen-light-img:hover,
-:root[data-theme="dark"] .group:hover .specimen-light-img,
-:root[data-theme="dark"] .group:focus-within .specimen-light-img,
+.specimen-light-img:hover,
+.group:hover .specimen-light-img,
+.group:focus-within .specimen-light-img,
 .specimen-lightbox-img {
   filter: none;
 }
 
-/* React Flow semantic Ink-Lapis / Warm-Paper integration */
+/* React Flow semantic Blueprint Dark integration */
 .react-flow {
   --xy-background-color-default: var(--surface);
   --xy-background-pattern-dots-color-default: var(--line);
@@ -188,15 +159,7 @@
   }
 }
 
-/* Prevent mid-transition color desync when toggling Dark <-> Light */
-:root[data-theme-switching],
-:root[data-theme-switching] *,
-:root[data-theme-switching] *::before,
-:root[data-theme-switching] *::after {
-  transition: none !important;
-}
-
-/* Deterministic CSS draw-in for HeroLedger curved branch lines (always SSR-visible) */
+/* Deterministic CSS draw-in for Lineage Canvas active connector paths */
 @keyframes ledger-draw {
   from {
     stroke-dashoffset: 1;
@@ -206,21 +169,8 @@
   }
 }
 
-@keyframes ledger-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 .ledger-branch-path {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  animation: ledger-draw 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.ledger-branch-fade {
-  animation: ledger-fade 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ledger-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

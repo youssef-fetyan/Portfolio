@@ -1,7 +1,7 @@
 import { SITE_LINKS } from '@/config/links';
 import { PROFILE } from '@/content/profile';
 import { PROJECTS, getMetricById, getRenderableMetrics } from '@/data/projects';
-import { oppositeLocale, pathFor } from '@/i18n/config';
+import { pathFor } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import { matchesSearchQuery, normalizeForSearch } from '@/lib/arabic-normalize';
 import { getActiveFreelanceLinks, stripBackticks } from '@/lib/project-helpers';
@@ -69,19 +69,10 @@ function buildProjectSearchText(project: Project): string {
     project.archetype.en,
     project.archetype.ar,
     project.framing.recruiter.question.en,
-    project.framing.recruiter.question.ar,
     project.framing.recruiter.headline.en,
-    project.framing.recruiter.headline.ar,
     project.framing.recruiter.summary.en,
-    project.framing.recruiter.summary.ar,
-    project.framing.client.question.en,
-    project.framing.client.question.ar,
-    project.framing.client.headline.en,
-    project.framing.client.headline.ar,
-    project.framing.client.summary.en,
-    project.framing.client.summary.ar,
-    ...project.stack.flatMap((group) => [group.label.en, group.label.ar, ...group.items]),
-    ...renderableMetrics.flatMap((m) => [m.display, m.label.en, m.label.ar]),
+    ...project.stack.flatMap((group) => [group.label.en, ...group.items]),
+    ...renderableMetrics.flatMap((m) => [m.display, m.label.en]),
     ...(project.assistantHints?.triggers.en ?? []),
     ...(project.assistantHints?.triggers.ar ?? []),
   ];
@@ -91,7 +82,6 @@ function buildProjectSearchText(project: Project): string {
 export function buildCommandItems({
   lang,
   mode,
-  theme,
   dict,
   projects = PROJECTS,
   links = SITE_LINKS,
@@ -105,8 +95,8 @@ export function buildCommandItems({
     return {
       id: `project:${project.slug}`,
       group: 'projects',
-      label: project.title[lang],
-      subtitle: stripBackticks(project.archetype[lang]),
+      label: project.title.en,
+      subtitle: stripBackticks(project.archetype.en),
       ...(badge ? { badge } : {}),
       icon: 'chapter',
       searchText: buildProjectSearchText(project),
@@ -117,71 +107,27 @@ export function buildCommandItems({
     };
   });
 
-  const nextMode: Mode = mode === 'recruiter' ? 'client' : 'recruiter';
-  const nextLang = oppositeLocale(lang);
-  const modeLabel =
-    nextMode === 'client' ? dict.command.actionSwitchToClient : dict.command.actionSwitchToRecruiter;
-  const themeLabel =
-    theme === 'dark' ? dict.command.actionSwitchToLight : dict.command.actionSwitchToDark;
-
   const actionEntries: CommandEntry[] = [
-    {
-      id: 'action:mode',
-      group: 'actions',
-      label: modeLabel,
-      subtitle: nextMode === 'client' ? PROFILE.identity.client[lang] : PROFILE.identity.recruiter[lang],
-      icon: 'mode',
-      searchText: normalizeForSearch(
-        `${modeLabel} ${dict.modes.recruiter} ${dict.modes.client} recruiter client audience mode للتوظيف للعملاء عرض الجمهور`,
-      ),
-      action: { kind: 'set-mode', mode: nextMode },
-    },
-    {
-      id: 'action:lang',
-      group: 'actions',
-      label: dict.command.actionSwitchLang,
-      subtitle: dict.command.actionSwitchLangSubtitle,
-      icon: 'lang',
-      searchText: normalizeForSearch(
-        `${dict.command.actionSwitchLang} language english arabic عربي انجليزي لغة rtl ltr`,
-      ),
-      action: { kind: 'switch-lang', lang: nextLang },
-    },
-    {
-      id: 'action:theme',
-      group: 'actions',
-      label: themeLabel,
-      subtitle: dict.controls.toggleTheme,
-      icon: 'theme',
-      searchText: normalizeForSearch(
-        `${themeLabel} ${dict.controls.toggleTheme} theme dark light mode مظهر داكن فاتح ليلي نهاري`,
-      ),
-      action: { kind: 'toggle-theme' },
-    },
     {
       id: 'action:copy-email',
       group: 'actions',
       label: dict.command.actionCopyEmail,
       subtitle: links.email,
       icon: 'copy',
-      searchText: normalizeForSearch(
-        `${dict.command.actionCopyEmail} ${links.email} email contact copy بريد ايميل تواصل نسخ`,
-      ),
+      searchText: normalizeForSearch(`${dict.command.actionCopyEmail} ${links.email} email contact copy`),
       action: { kind: 'copy-email', email: links.email },
     },
   ];
 
-  const cvHref = links.cv[lang];
+  const cvHref = links.cv.en;
   if (cvHref) {
     actionEntries.push({
       id: 'action:cv',
       group: 'actions',
       label: dict.hero.ctaDownloadCv,
-      subtitle: PROFILE.name[lang],
+      subtitle: PROFILE.name.en,
       icon: 'cv',
-      searchText: normalizeForSearch(
-        `${dict.hero.ctaDownloadCv} cv resume pdf السيرة الذاتية سي في`,
-      ),
+      searchText: normalizeForSearch(`${dict.hero.ctaDownloadCv} cv resume pdf`),
       action: { kind: 'open-external', href: cvHref },
     });
   }
@@ -193,7 +139,7 @@ export function buildCommandItems({
       label: dict.hero.ctaGithub,
       subtitle: links.github.replace(/^https?:\/\//, ''),
       icon: 'github',
-      searchText: normalizeForSearch(`${dict.hero.ctaGithub} github code repos جيتهب كود مستودعات`),
+      searchText: normalizeForSearch(`${dict.hero.ctaGithub} github code repos`),
       action: { kind: 'open-external', href: links.github },
     },
     {
@@ -202,8 +148,17 @@ export function buildCommandItems({
       label: dict.hero.ctaLinkedin,
       subtitle: links.linkedin.replace(/^https?:\/\//, ''),
       icon: 'linkedin',
-      searchText: normalizeForSearch(`${dict.hero.ctaLinkedin} linkedin profile لينكدان`),
+      searchText: normalizeForSearch(`${dict.hero.ctaLinkedin} linkedin profile`),
       action: { kind: 'open-external', href: links.linkedin },
+    },
+    {
+      id: 'link:whatsapp',
+      group: 'links',
+      label: dict.hero.ctaWhatsapp,
+      subtitle: links.phone.display,
+      icon: 'external',
+      searchText: normalizeForSearch(`${dict.hero.ctaWhatsapp} whatsapp phone chat message`),
+      action: { kind: 'open-external', href: links.phone.whatsapp },
     },
   ];
 
@@ -238,23 +193,9 @@ export interface FormattedResultCount {
 
 export function formatCommandResultCount(
   count: number,
-  lang: Locale,
+  _lang: Locale,
   dict: Dictionary,
 ): FormattedResultCount {
-  if (lang === 'ar') {
-    if (count === 1) {
-      return { countText: null, label: dict.command.resultsOne };
-    }
-    if (count === 2) {
-      return { countText: null, label: dict.command.resultsTwo };
-    }
-    const mod100 = count % 100;
-    if (count === 0 || (mod100 >= 3 && mod100 <= 10)) {
-      return { countText: String(count), label: dict.command.resultsFew };
-    }
-    return { countText: String(count), label: dict.command.resultsMany };
-  }
-
   return {
     countText: String(count),
     label: count === 1 ? dict.command.resultsOne : dict.command.resultsMany,
